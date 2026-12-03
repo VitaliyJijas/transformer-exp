@@ -1,0 +1,967 @@
+{
+  "source": {
+    "dataset": "wikimedia/wikipedia",
+    "revision": "727c5c336521d6b3a47873b029630de3bfd89b97",
+    "config": "20231101.ru",
+    "license": [
+      "CC-BY-SA-3.0",
+      "GFDL"
+    ],
+    "transport": "dataset-viewer",
+    "viewer_revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "samples": [
+      {
+        "offset": 20000,
+        "rows": 320
+      },
+      {
+        "offset": 200000,
+        "rows": 320
+      },
+      {
+        "offset": 700000,
+        "rows": 320
+      },
+      {
+        "offset": 1400000,
+        "rows": 320
+      }
+    ],
+    "rows": 1280,
+    "sha256": "136156a400f5c4f50955b9767c6af30d7f259e96f8da50f78188d705abc73aee"
+  },
+  "wikipedia_corpus": {
+    "format": 1,
+    "source_sha256": "136156a400f5c4f50955b9767c6af30d7f259e96f8da50f78188d705abc73aee",
+    "config": {
+      "min_chars": 80,
+      "threshold": "0.8",
+      "seed": 42,
+      "validation_fraction": 0.1,
+      "test_fraction": 0.1
+    },
+    "corpus_id": "8f2d266555b24446066ae88c03908fe088bc3493c46eb7eece691ee6920e457e",
+    "engine": "local",
+    "source": {
+      "dataset": "wikimedia/wikipedia",
+      "revision": "727c5c336521d6b3a47873b029630de3bfd89b97",
+      "config": "20231101.ru",
+      "license": [
+        "CC-BY-SA-3.0",
+        "GFDL"
+      ],
+      "transport": "dataset-viewer",
+      "viewer_revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+      "samples": [
+        {
+          "offset": 20000,
+          "rows": 320
+        },
+        {
+          "offset": 200000,
+          "rows": 320
+        },
+        {
+          "offset": 700000,
+          "rows": 320
+        },
+        {
+          "offset": 1400000,
+          "rows": 320
+        }
+      ],
+      "rows": 1280,
+      "sha256": "136156a400f5c4f50955b9767c6af30d7f259e96f8da50f78188d705abc73aee"
+    },
+    "raw_documents": 1280,
+    "clean_documents": 1276,
+    "filtered_documents": 4,
+    "exact_duplicates": 0,
+    "near_duplicate_pairs": 1,
+    "near_duplicates": 1,
+    "splits": {
+      "baseline_train": {
+        "documents": 1022,
+        "groups": 1021,
+        "sha256": "3fba2c844715f562d43c9bb69ea8e07584035c375067ea07fa0a2f876bf64d62"
+      },
+      "dedup_train": {
+        "documents": 1021,
+        "groups": 1021,
+        "sha256": "0d37836d1b717cc0537f8e0a2236c536978d1858523c7e1568d5fe1d2bf5f4c9"
+      },
+      "validation": {
+        "documents": 127,
+        "groups": 127,
+        "sha256": "9b8322356659dc311a138a7c6e3036b106498b71d9a04babb5618d4a56df789f"
+      },
+      "test": {
+        "documents": 127,
+        "groups": 127,
+        "sha256": "27968cf70367a505bf8c792fe8e4fdf370d92e89b07ea316f30a703a022c56ea"
+      }
+    }
+  },
+  "wikipedia_experiment": {
+    "packed_id": "cf815be6c5c06d9952377bfa314f8248edc978c63d65159604619dd23fa9a3f1",
+    "settings": {
+      "tokens": 262144,
+      "batch_size": 8,
+      "learning_rate": 0.0005,
+      "hidden_size": 64,
+      "heads": 4,
+      "seed": 42,
+      "device": "cpu",
+      "threads": 4,
+      "eval_every": 128,
+      "eval_blocks": 256
+    },
+    "test_target_tokens": 16384,
+    "runs": {
+      "baseline-4l": {
+        "test_perplexity": 407.4302811415223,
+        "training_seconds": 10.81834230000095,
+        "tokens_per_second": 24231.438859165788,
+        "parameters": 335232,
+        "peak_host_rss_bytes": 381706240,
+        "peak_cuda_allocated_bytes": null,
+        "source_training": null,
+        "metrics": "baseline-4l/metrics.json",
+        "checkpoint": "baseline-4l/checkpoint"
+      },
+      "dedup-4l": {
+        "test_perplexity": 414.851107970351,
+        "training_seconds": 10.557602299999417,
+        "tokens_per_second": 24829.880170804925,
+        "parameters": 335232,
+        "peak_host_rss_bytes": 381739008,
+        "peak_cuda_allocated_bytes": null,
+        "source_training": null,
+        "metrics": "dedup-4l/metrics.json",
+        "checkpoint": "dedup-4l/checkpoint"
+      },
+      "scratch-6l": {
+        "test_perplexity": 415.277274929982,
+        "training_seconds": 14.099578199999087,
+        "tokens_per_second": 18592.329237197817,
+        "parameters": 435200,
+        "peak_host_rss_bytes": 386908160,
+        "peak_cuda_allocated_bytes": null,
+        "source_training": null,
+        "metrics": "scratch-6l/metrics.json",
+        "checkpoint": "scratch-6l/checkpoint"
+      },
+      "transfer-6l": {
+        "test_perplexity": 285.8905233489037,
+        "training_seconds": 13.920455300001777,
+        "tokens_per_second": 18831.567958841588,
+        "parameters": 435200,
+        "peak_host_rss_bytes": 387723264,
+        "peak_cuda_allocated_bytes": null,
+        "source_training": {
+          "tokens": 262144,
+          "seconds": 10.557602299999417
+        },
+        "metrics": "transfer-6l/metrics.json",
+        "checkpoint": "transfer-6l/checkpoint"
+      }
+    },
+    "test_perplexity_delta_dedup_minus_baseline": 7.4208268288286945,
+    "test_perplexity_delta_transfer_minus_scratch": -129.38675158107833
+  },
+  "controlled_experiment": {
+    "packed_id": "67cbaca295ab4b319c2cacc49baa11ae6dbe7481cc74d297444ceed6b16dd6a8",
+    "settings": {
+      "tokens": 262144,
+      "batch_size": 8,
+      "learning_rate": 0.0005,
+      "hidden_size": 64,
+      "heads": 4,
+      "seed": 42,
+      "device": "cpu",
+      "threads": 4,
+      "eval_every": 128,
+      "eval_blocks": 256
+    },
+    "test_target_tokens": 16384,
+    "runs": {
+      "baseline-4l": {
+        "test_perplexity": 410.524983212884,
+        "training_seconds": 11.182325099995069,
+        "tokens_per_second": 23442.709602506155,
+        "parameters": 335232,
+        "peak_host_rss_bytes": 383188992,
+        "peak_cuda_allocated_bytes": null,
+        "source_training": null,
+        "metrics": "baseline-4l/metrics.json",
+        "checkpoint": "baseline-4l/checkpoint"
+      },
+      "dedup-4l": {
+        "test_perplexity": 414.851107970351,
+        "training_seconds": 11.529225499994936,
+        "tokens_per_second": 22737.34692760716,
+        "parameters": 335232,
+        "peak_host_rss_bytes": 381435904,
+        "peak_cuda_allocated_bytes": null,
+        "source_training": null,
+        "metrics": "dedup-4l/metrics.json",
+        "checkpoint": "dedup-4l/checkpoint"
+      }
+    },
+    "test_perplexity_delta_dedup_minus_baseline": 4.326124757466971
+  },
+  "equal_total_budget_scratch": {
+    "corpus_id": "8f2d266555b24446066ae88c03908fe088bc3493c46eb7eece691ee6920e457e",
+    "packed_id": "cf815be6c5c06d9952377bfa314f8248edc978c63d65159604619dd23fa9a3f1",
+    "tokenizer_sha256": "d9eb1ce2bb688ca71205cf199b9837f54749733b53d81d1fb43e5479c864115e",
+    "variant": "dedup",
+    "architecture": {
+      "context": 64,
+      "hidden_size": 64,
+      "heads": 4,
+      "layers": 6
+    },
+    "settings": {
+      "tokens": 524288,
+      "batch_size": 8,
+      "learning_rate": 0.0005,
+      "hidden_size": 64,
+      "heads": 4,
+      "seed": 42,
+      "device": "cpu",
+      "threads": 4,
+      "eval_every": 128,
+      "eval_blocks": 256
+    },
+    "parameters": 435200,
+    "device": "cpu",
+    "runtime": {
+      "python": "3.12.14",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.55.4",
+      "cpu_logical_cores": 8,
+      "gpu": null
+    },
+    "train_tokens": 524288,
+    "unique_training_blocks": 8192,
+    "available_training_blocks": 32985,
+    "training_seconds": 32.58350829999472,
+    "tokens_per_second": 16090.593903299387,
+    "peak_host_rss_bytes": 388829184,
+    "peak_cuda_allocated_bytes": null,
+    "source_training": null,
+    "history": [
+      {
+        "step": 0,
+        "tokens": 0,
+        "validation": {
+          "loss": 7.6339486837387085,
+          "perplexity": 2067.1966307777056,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 128,
+        "tokens": 65536,
+        "train_loss": 6.950183846056461,
+        "validation": {
+          "loss": 6.726363018155098,
+          "perplexity": 834.1081065801658,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 256,
+        "tokens": 131072,
+        "train_loss": 6.687387131154537,
+        "validation": {
+          "loss": 6.58767069876194,
+          "perplexity": 726.0876218255336,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 384,
+        "tokens": 196608,
+        "train_loss": 6.462276853621006,
+        "validation": {
+          "loss": 6.228779286146164,
+          "perplexity": 507.13603750280373,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 512,
+        "tokens": 262144,
+        "train_loss": 6.146057981997728,
+        "validation": {
+          "loss": 5.983574002981186,
+          "perplexity": 396.85620179973,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 640,
+        "tokens": 327680,
+        "train_loss": 5.9459743946790695,
+        "validation": {
+          "loss": 5.828956633806229,
+          "perplexity": 340.003745527278,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 768,
+        "tokens": 393216,
+        "train_loss": 5.836107164621353,
+        "validation": {
+          "loss": 5.73523922264576,
+          "perplexity": 309.5870221279981,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 896,
+        "tokens": 458752,
+        "train_loss": 5.739492252469063,
+        "validation": {
+          "loss": 5.646906420588493,
+          "perplexity": 283.41334656452887,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 1024,
+        "tokens": 524288,
+        "train_loss": 5.676051910966635,
+        "validation": {
+          "loss": 5.576766267418861,
+          "perplexity": 264.2158195359494,
+          "tokens": 16384
+        }
+      }
+    ],
+    "test": {
+      "loss": 5.6578313410282135,
+      "perplexity": 286.5265898300484,
+      "tokens": 16384
+    },
+    "checkpoint_sha256": "cf0944e3c1b9c13a0601354c89f82e83988032bca07354e8c2bf18ad57640c90"
+  },
+  "transformers_cpu_inference": {
+    "backend": "transformers",
+    "backend_version": "4.55.4",
+    "torch": "2.8.0+cpu",
+    "device": "cpu",
+    "gpu": null,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "checkpoint_sha256": "8946d10e0d2a761286d0446a8e6baf490ba85ae0e74b0fe53354610e6c8379af",
+    "repeats": 8,
+    "new_tokens_per_request": 16,
+    "warmup_batches_per_size": 1,
+    "batches": [
+      {
+        "batch_size": 1,
+        "median_batch_ms": 31.630349998522433,
+        "p95_batch_ms": 36.38873999916541,
+        "output_tokens": 128,
+        "output_tokens_per_second": 497.5712304397682,
+        "samples": [
+          {
+            "prompt": "В начале XX века",
+            "continuation": ". В. В. В. В. В. В. В. В"
+          }
+        ]
+      },
+      {
+        "batch_size": 4,
+        "median_batch_ms": 78.34485000057612,
+        "p95_batch_ms": 86.0223500008942,
+        "output_tokens": 512,
+        "output_tokens_per_second": 807.3123578161161,
+        "samples": [
+          {
+            "prompt": "В начале XX века",
+            "continuation": ". В. В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "Река берёт начало",
+            "continuation": ", что в тором, что в тор, что в тор"
+          },
+          {
+            "prompt": "В истории математики",
+            "continuation": ". В. В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "Главный музей города",
+            "continuation": " — «КККККККККККККК"
+          }
+        ]
+      },
+      {
+        "batch_size": 8,
+        "median_batch_ms": 91.04085000035411,
+        "p95_batch_ms": 100.5242500004897,
+        "output_tokens": 1024,
+        "output_tokens_per_second": 1423.005072657094,
+        "samples": [
+          {
+            "prompt": "В начале XX века",
+            "continuation": ". В. В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "Река берёт начало",
+            "continuation": ", что в тором, что в тор, что в тор"
+          },
+          {
+            "prompt": "В истории математики",
+            "continuation": ". В. В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "Главный музей города",
+            "continuation": " — «КККККККККККККК"
+          },
+          {
+            "prompt": "Русская литература",
+            "continuation": " (185 года. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "На берегу озера",
+            "continuation": ", что в тором, что в тор, что в тор"
+          },
+          {
+            "prompt": "Горный хребет расположен",
+            "continuation": "ной в Кола. В. В. В. В. В."
+          },
+          {
+            "prompt": "В первую экспедицию",
+            "continuation": ", что в тором, что в тором, что в т"
+          }
+        ]
+      }
+    ]
+  },
+  "ddp": {
+    "packed_id": "cf815be6c5c06d9952377bfa314f8248edc978c63d65159604619dd23fa9a3f1",
+    "backend": "gloo",
+    "world_size": 2,
+    "steps_per_rank": 4,
+    "batch_size_per_rank": 4,
+    "unique_blocks": 32,
+    "global_training_tokens": 2048,
+    "parameter_sha256": "d74cc5b6d8b7fb2cd7aecd1b3be91f0336ee93146bca5237ead4d4af5c02f7e8",
+    "ranks": [
+      "rank-0.json",
+      "rank-1.json"
+    ]
+  },
+  "spark": {
+    "pyspark": "4.0.1",
+    "corpus_id": "8f2d266555b24446066ae88c03908fe088bc3493c46eb7eece691ee6920e457e",
+    "documents": 1280,
+    "identical_split_checksums": {
+      "baseline_train": "3fba2c844715f562d43c9bb69ea8e07584035c375067ea07fa0a2f876bf64d62",
+      "dedup_train": "0d37836d1b717cc0537f8e0a2236c536978d1858523c7e1568d5fe1d2bf5f4c9",
+      "validation": "9b8322356659dc311a138a7c6e3036b106498b71d9a04babb5618d4a56df789f",
+      "test": "27968cf70367a505bf8c792fe8e4fdf370d92e89b07ea316f30a703a022c56ea"
+    },
+    "near_duplicate_pairs": 1
+  },
+  "validation_curves": {
+    "baseline-4l": [
+      {
+        "step": 0,
+        "tokens": 0,
+        "validation": {
+          "loss": 7.635164126753807,
+          "perplexity": 2069.710718038815,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 128,
+        "tokens": 65536,
+        "train_loss": 6.942769967019558,
+        "validation": {
+          "loss": 6.7286455780267715,
+          "perplexity": 836.0141828118755,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 256,
+        "tokens": 131072,
+        "train_loss": 6.680521946400404,
+        "validation": {
+          "loss": 6.604347243905067,
+          "perplexity": 738.2977835085604,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 384,
+        "tokens": 196608,
+        "train_loss": 6.449630342423916,
+        "validation": {
+          "loss": 6.209964483976364,
+          "perplexity": 497.68357523129623,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 512,
+        "tokens": 262144,
+        "train_loss": 6.111121598631144,
+        "validation": {
+          "loss": 5.96696449816227,
+          "perplexity": 390.3190564629182,
+          "tokens": 16384
+        }
+      }
+    ],
+    "dedup-4l": [
+      {
+        "step": 0,
+        "tokens": 0,
+        "validation": {
+          "loss": 7.635164126753807,
+          "perplexity": 2069.710718038815,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 128,
+        "tokens": 65536,
+        "train_loss": 6.950340069830418,
+        "validation": {
+          "loss": 6.734292507171631,
+          "perplexity": 840.7484501218936,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 256,
+        "tokens": 131072,
+        "train_loss": 6.694732710719109,
+        "validation": {
+          "loss": 6.591648042201996,
+          "perplexity": 728.9812723714988,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 384,
+        "tokens": 196608,
+        "train_loss": 6.479900911450386,
+        "validation": {
+          "loss": 6.23287133872509,
+          "perplexity": 509.21551660011426,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 512,
+        "tokens": 262144,
+        "train_loss": 6.14940332993865,
+        "validation": {
+          "loss": 5.982345327734947,
+          "perplexity": 396.3688938411804,
+          "tokens": 16384
+        }
+      }
+    ],
+    "scratch-6l": [
+      {
+        "step": 0,
+        "tokens": 0,
+        "validation": {
+          "loss": 7.6339486837387085,
+          "perplexity": 2067.1966307777056,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 128,
+        "tokens": 65536,
+        "train_loss": 6.950183846056461,
+        "validation": {
+          "loss": 6.726363018155098,
+          "perplexity": 834.1081065801658,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 256,
+        "tokens": 131072,
+        "train_loss": 6.687387131154537,
+        "validation": {
+          "loss": 6.58767069876194,
+          "perplexity": 726.0876218255336,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 384,
+        "tokens": 196608,
+        "train_loss": 6.462276853621006,
+        "validation": {
+          "loss": 6.228779286146164,
+          "perplexity": 507.13603750280373,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 512,
+        "tokens": 262144,
+        "train_loss": 6.146057981997728,
+        "validation": {
+          "loss": 5.983574002981186,
+          "perplexity": 396.85620179973,
+          "tokens": 16384
+        }
+      }
+    ],
+    "transfer-6l": [
+      {
+        "step": 0,
+        "tokens": 0,
+        "validation": {
+          "loss": 5.982582986354828,
+          "perplexity": 396.4631055201197,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 128,
+        "tokens": 65536,
+        "train_loss": 5.982417713850737,
+        "validation": {
+          "loss": 5.850552216172218,
+          "perplexity": 347.4261818722268,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 256,
+        "tokens": 131072,
+        "train_loss": 5.852207008749247,
+        "validation": {
+          "loss": 5.746542930603027,
+          "perplexity": 313.1063567054735,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 384,
+        "tokens": 196608,
+        "train_loss": 5.765774622559547,
+        "validation": {
+          "loss": 5.6740094274282455,
+          "perplexity": 291.1997411540992,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 512,
+        "tokens": 262144,
+        "train_loss": 5.658415839076042,
+        "validation": {
+          "loss": 5.594115778803825,
+          "perplexity": 268.83983108843495,
+          "tokens": 16384
+        }
+      }
+    ]
+  },
+  "serving_checkpoint": {
+    "corpus_id": "8f2d266555b24446066ae88c03908fe088bc3493c46eb7eece691ee6920e457e",
+    "packed_id": "cf815be6c5c06d9952377bfa314f8248edc978c63d65159604619dd23fa9a3f1",
+    "tokenizer_sha256": "d9eb1ce2bb688ca71205cf199b9837f54749733b53d81d1fb43e5479c864115e",
+    "variant": "dedup",
+    "architecture": {
+      "context": 64,
+      "hidden_size": 64,
+      "heads": 2,
+      "layers": 6
+    },
+    "settings": {
+      "tokens": 262144,
+      "batch_size": 8,
+      "learning_rate": 0.0005,
+      "hidden_size": 64,
+      "heads": 2,
+      "seed": 42,
+      "device": "cpu",
+      "threads": 4,
+      "eval_every": 128,
+      "eval_blocks": 256
+    },
+    "parameters": 435200,
+    "device": "cpu",
+    "runtime": {
+      "python": "3.12.14",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "torch": "2.8.0+cpu",
+      "transformers": "4.55.4",
+      "cpu_logical_cores": 8,
+      "gpu": null
+    },
+    "train_tokens": 262144,
+    "unique_training_blocks": 4096,
+    "available_training_blocks": 32985,
+    "training_seconds": 16.409560700001748,
+    "tokens_per_second": 15975.077260902668,
+    "peak_host_rss_bytes": 386228224,
+    "peak_cuda_allocated_bytes": null,
+    "source_training": null,
+    "history": [
+      {
+        "step": 0,
+        "tokens": 0,
+        "validation": {
+          "loss": 7.6339481472969055,
+          "perplexity": 2067.1955218473154,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 128,
+        "tokens": 65536,
+        "train_loss": 6.9501608684659,
+        "validation": {
+          "loss": 6.726292669773102,
+          "perplexity": 834.0494304883663,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 256,
+        "tokens": 131072,
+        "train_loss": 6.693026542663574,
+        "validation": {
+          "loss": 6.602047696709633,
+          "perplexity": 736.6019834445092,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 384,
+        "tokens": 196608,
+        "train_loss": 6.490655891597271,
+        "validation": {
+          "loss": 6.263804420828819,
+          "perplexity": 525.2132763835757,
+          "tokens": 16384
+        }
+      },
+      {
+        "step": 512,
+        "tokens": 262144,
+        "train_loss": 6.172613862901926,
+        "validation": {
+          "loss": 6.003627732396126,
+          "perplexity": 404.89498306014,
+          "tokens": 16384
+        }
+      }
+    ],
+    "test": {
+      "loss": 6.052408844232559,
+      "perplexity": 425.13588372413903,
+      "tokens": 16384
+    },
+    "checkpoint_sha256": "b99e80ec4bc10cfee58bb13e79677cdd9ba8cffb5e103f77357563bac579c440"
+  },
+  "vllm_cpu_inference": {
+    "backend": "vllm",
+    "backend_version": "0.17.1+cpu",
+    "torch": "2.10.0+cpu",
+    "device": "cpu",
+    "gpu": null,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.44",
+    "checkpoint_sha256": "b99e80ec4bc10cfee58bb13e79677cdd9ba8cffb5e103f77357563bac579c440",
+    "repeats": 8,
+    "new_tokens_per_request": 16,
+    "warmup_batches_per_size": 1,
+    "batches": [
+      {
+        "batch_size": 1,
+        "median_batch_ms": 34.10170500012555,
+        "p95_batch_ms": 37.960551849926105,
+        "output_tokens": 128,
+        "output_tokens_per_second": 463.7276624236201,
+        "samples": [
+          {
+            "prompt": "В начале XX века",
+            "continuation": ", В В В. В В. В. В. В. В."
+          }
+        ]
+      },
+      {
+        "batch_size": 4,
+        "median_batch_ms": 43.50545799991323,
+        "p95_batch_ms": 52.8470107001226,
+        "output_tokens": 512,
+        "output_tokens_per_second": 1432.361575595984,
+        "samples": [
+          {
+            "prompt": "В начале XX века",
+            "continuation": ", В В В. В В. В. В. В. В."
+          },
+          {
+            "prompt": "Река берёт начало",
+            "continuation": ", В. В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "В истории математики",
+            "continuation": ", в В. В В. В. В. В. В. В"
+          },
+          {
+            "prompt": "Главный музей города",
+            "continuation": " в В. В В. В. В. В. В. В."
+          }
+        ]
+      },
+      {
+        "batch_size": 8,
+        "median_batch_ms": 45.6838784999718,
+        "p95_batch_ms": 49.4424860499862,
+        "output_tokens": 1024,
+        "output_tokens_per_second": 2780.135455417685,
+        "samples": [
+          {
+            "prompt": "В начале XX века",
+            "continuation": ", В В В. В В. В. В. В. В."
+          },
+          {
+            "prompt": "Река берёт начало",
+            "continuation": ", В. В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "В истории математики",
+            "continuation": ", в В. В В. В. В. В. В. В"
+          },
+          {
+            "prompt": "Главный музей города",
+            "continuation": " в В. В В. В. В. В. В. В."
+          },
+          {
+            "prompt": "Русская литература",
+            "continuation": "ной в В В. В В. В. В. В. В."
+          },
+          {
+            "prompt": "На берегу озера",
+            "continuation": ", в В. В. В. В. В. В. В."
+          },
+          {
+            "prompt": "Горный хребет расположен",
+            "continuation": ", в В В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "В первую экспедицию",
+            "continuation": ", в В В В. В. В. В. В. В."
+          }
+        ]
+      }
+    ]
+  },
+  "transformers_linux_cpu_inference": {
+    "backend": "transformers",
+    "backend_version": "4.57.6",
+    "torch": "2.10.0+cpu",
+    "device": "cpu",
+    "gpu": null,
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.44",
+    "checkpoint_sha256": "b99e80ec4bc10cfee58bb13e79677cdd9ba8cffb5e103f77357563bac579c440",
+    "repeats": 8,
+    "new_tokens_per_request": 16,
+    "warmup_batches_per_size": 1,
+    "batches": [
+      {
+        "batch_size": 1,
+        "median_batch_ms": 28.05261450009766,
+        "p95_batch_ms": 39.47386054995832,
+        "output_tokens": 128,
+        "output_tokens_per_second": 530.1782579839318,
+        "samples": [
+          {
+            "prompt": "В начале XX века",
+            "continuation": ", В В В. В В. В. В. В. В."
+          }
+        ]
+      },
+      {
+        "batch_size": 4,
+        "median_batch_ms": 98.98538300001292,
+        "p95_batch_ms": 120.17074279998496,
+        "output_tokens": 512,
+        "output_tokens_per_second": 616.1274177109633,
+        "samples": [
+          {
+            "prompt": "В начале XX века",
+            "continuation": ", В В В. В В. В. В. В. В."
+          },
+          {
+            "prompt": "Река берёт начало",
+            "continuation": ", В. В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "В истории математики",
+            "continuation": ", в В. В В. В. В. В. В. В"
+          },
+          {
+            "prompt": "Главный музей города",
+            "continuation": " в В. В В. В. В. В. В. В."
+          }
+        ]
+      },
+      {
+        "batch_size": 8,
+        "median_batch_ms": 99.85074650001025,
+        "p95_batch_ms": 107.0101305500657,
+        "output_tokens": 1024,
+        "output_tokens_per_second": 1274.7931869025108,
+        "samples": [
+          {
+            "prompt": "В начале XX века",
+            "continuation": ", В В В. В В. В. В. В. В."
+          },
+          {
+            "prompt": "Река берёт начало",
+            "continuation": ", В. В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "В истории математики",
+            "continuation": ", в В. В В. В. В. В. В. В"
+          },
+          {
+            "prompt": "Главный музей города",
+            "continuation": " в В. В В. В. В. В. В. В."
+          },
+          {
+            "prompt": "Русская литература",
+            "continuation": "ной в В В. В В. В. В. В. В."
+          },
+          {
+            "prompt": "На берегу озера",
+            "continuation": ", в В. В. В. В. В. В. В."
+          },
+          {
+            "prompt": "Горный хребет расположен",
+            "continuation": ", в В В. В. В. В. В. В. В"
+          },
+          {
+            "prompt": "В первую экспедицию",
+            "continuation": ", в В В В. В. В. В. В. В."
+          }
+        ]
+      }
+    ]
+  },
+  "batch_benchmark_host": {
+    "cpu": "Intel Core i3-12100",
+    "runtime": "WSL 2",
+    "threads": 4
+  }
+}
